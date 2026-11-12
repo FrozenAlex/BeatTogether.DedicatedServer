@@ -26,6 +26,7 @@ namespace BeatTogether.DedicatedServer.Kernel.PacketHandlers
                 $"(SenderId={sender.ConnectionId})."
             );
             sender.Avatar = packet.GameSpecificData.PlayerAvatar;
+            sender.ActiveHand = packet.GameSpecificData.ActiveHand;
             sender.State = packet.PlayerState;
             sender.Random = packet.Random.Data ?? Array.Empty<byte>();
             sender.PublicEncryptionKey = packet.PublicEncryptionKey.Data ?? Array.Empty<byte>();
